@@ -57,7 +57,7 @@
 ---
 
 ### Step 5：GitHub Releases で新しいバージョンを公開する
-1. ブラウザでリポジトリページ(https://github.com)を開きます。
+1. ブラウザでリポジトリページ（https://github.com）を開きます。
 2. 画面右側の **「Releases」** をクリックし、右上の **「Draft a new release」** をクリックします。
 3. 以下の4箇所を入力・添付します。
    * **Choose a tag（タグ名）**: クリックして **`v1.0.1`** と入力し、「Create new tag: v1.0.1 on publish」を選択します（※Step 1の数字の前に `v` を付ける）。
