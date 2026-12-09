@@ -1,7 +1,20 @@
 # 「ファイル名整理くん」アップデート作業手順書
 
-プログラムの修正や機能追加を行ったあと、新しいバージョン（例：`v1.0.0` → `v1.0.1`）をビルドして GitHub Releases で公開するまでの手順書です。  
+プログラムの修正や機能追加を行ったあと、新しいバージョン（例：`v1.0.0` → `v1.0.1`）をビルドして公開用 GitHub Releases（`muto38/FileRenamer`）で公開するまでの手順書です。  
 この手順通りに公開すると、すでにアプリを使っている全ユーザーの PC に自動で更新通知が届きます。
+
+---
+
+## 💻 初回・PC移行時の開発環境セットアップ（ビルド準備）
+
+新しい PC でビルド作業を行う場合は、事前に以下の2つをインストールしてください。
+
+1. **Java 25（Pleiades All in One / Eclipse）**
+   * `build_all.bat` は環境変数または `C:\pleiades\...\jpackage.exe` を自動検出します。
+2. **Inno Setup 7（または 6）**
+   * Inno Setup 公式サイト（ `https://jrsoftware.org` ）から `innosetup-7.x.x.exe` をダウンロードしてインストールします（インストール先は標準のままで問題ありません）。
+   * 標準で日本語言語ファイル（`Japanese.isl`）が同梱されているため、追加ファイルは不要です。
+   * `build_all.bat` が標準フォルダから `ISCC.exe` を自動検出するため、環境変数の手動設定は不要です。
 
 ---
 
@@ -10,8 +23,8 @@
 - [ ] **Step 1**: `AutoUpdater.java` のバージョン番号を更新する
 - [ ] **Step 2**: Eclipse から実行可能 JAR ファイルを書き出す
 - [ ] **Step 3**: `ファイル名整理くん_installer.iss` のバージョン番号を更新する
-- [ ] **Step 4**: `build_all.bat` を実行して `Setup.exe` を生成する
-- [ ] **Step 5**: GitHub Releases に新しいタグと `Setup.exe` を公開する
+- [ ] **Step 4**: `build_all.bat` を実行して `FileRenamer_Setup.exe` を生成する
+- [ ] **Step 5**: 公開リポジトリの GitHub Releases に新しいタグと `FileRenamer_Setup.exe` を公開する
 
 ---
 
@@ -52,19 +65,19 @@
    * `[2/3]` `jpackage` によるアプリ本体（`.exe` と実行環境）の生成
    * `[3/3]` Inno Setup によるインストーラーのコンパイル
 3. **「すべてのビルドが完了しました！」** と表示されたら、何かキーを押して画面を閉じます。
-4. `<ビルド用フォルダ>\installer\ファイル名整理くん_Setup.exe` が最新の日時に更新されていることを確認します。
+4. `<ビルド用フォルダ>\installer\FileRenamer_Setup.exe` が最新の日時に更新されていることを確認します。
 
 ---
 
-### Step 5：GitHub Releases で新しいバージョンを公開する
-1. ブラウザでリポジトリページ(https://github.com )を開きます。
-2. 画面右側の **「Releases」** をクリックし、右上の **「Draft a new release」** をクリックします。
+### Step 5：公開リポジトリの GitHub Releases で新しいバージョンを公開する
+1. ブラウザで公開用リポジトリの Releases ページ（ `https://github.com` ）を開きます。
+2. 右上の **「Draft a new release」** をクリックします。
 3. 以下の4箇所を入力・添付します。
-   * **Choose a tag（タグ名）**: クリックして **`v1.0.1`** と入力し、「Create new tag: v1.0.1 on publish」を選択します（※Step 1の数字の前に `v` を付ける）。
+   * **Choose a tag（タグ名）**: クリックして **`v1.0.1`**（`v` の直後にドットなし）と入力し、「Create new tag: v1.0.1 on publish」を選択します。
    * **Release title（タイトル）**: `v1.0.1`（または「v1.0.1 バグ修正・機能追加」など）を入力します。
    * **Describe this release（説明欄）**: 今回の変更点・修正内容を箇条書きで記入します。
-   * **Attach binaries...（ファイルの添付）**: 一番下の点線枠に、Step 4 で生成した **`ファイル名整理くん_Setup.exe`** をドラッグ＆ドロップしてアップロードします。
-4. 緑色の **「Publish release」** ボタンをクリックすれば公開完了です！
+   * **Attach binaries...（ファイルの添付）**: 一番下の点線枠に、Step 4 で生成した **`FileRenamer_Setup.exe`** をドラッグ＆ドロップしてアップロードします。
+4. 下部の **「Set as the latest release」** にチェックが入っていることを確認し、緑色の **「Publish release」** ボタンをクリックすれば公開完了です。
 
 ---
 
@@ -72,10 +85,12 @@
 
 * **バージョン番号の表記ルール**:
   * コード内（`CURRENT_VERSION`）と `.iss`（`AppVersion`）は **`1.0.1`**（`v` なし）
-  * GitHub Releases のタグは **`v1.0.1`**（`v` あり）
+  * GitHub Releases のタグは **`v1.0.1`**（`v` あり・ドットなし）
   * 数字は必ず以前より大きくしてください（例：`1.0.0` → `1.0.1` → `1.1.0`）。小さい番号や同じ番号だと、ユーザー側に更新通知が届きません。
 * **公開直後の動作確認**:
   * 旧バージョンがインストールされている PC で「ファイル名整理くん」を起動し、数秒後に **「新しいバージョン（v1.0.1）が公開されています」** とダイアログが出れば成功です。
+* **リポジトリ管理の注意**:
+  * 生成された `FileRenamer_Setup.exe` はリポジトリのコード一覧（`main` ブランチ直下）にはコミットせず、必ず **Releases の「Attach binaries」にのみ添付** してください。
 * **ビルドエラーが出た場合**:
   * `app` フォルダの中に `FileRenamer.jar` 以外のファイル（`.cfg` や `.exe` など）が混ざっていないか確認してください。
   * Inno Setup 7 および Java 25（Pleiades）がインストールされているか確認してください。
