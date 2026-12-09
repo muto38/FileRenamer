@@ -7,7 +7,7 @@ Java（Swing）で作成されており、**Java がインストールされて�
 
 ## 📥 ダウンロード・インストール
 
-1. **[最新リリース（Releases）ページ](https://github.com)** を開きます。
+1. **[最新リリース（Releases）ページ](https://github.com/muto38/FileRenamer/releases/latest)** を開きます。
 2. Assets の中から **`ファイル名整理くん_Setup.exe`** をクリックしてダウンロードします。
 3. ダウンロードしたインストーラーを実行してインストールします。
    * 「Windows によって PC が保護されました」と表示された場合は、**「詳細情報」→「実行」** をクリックしてください。
